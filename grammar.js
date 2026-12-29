@@ -136,6 +136,9 @@ module.exports = grammar({
       seq('"', optional(alias(/[^"]+/, $.attribute_value)), '"'),
     ),
 
-    text: _ => /[^<>&\s]([^<>&]*[^<>&\s])?/,
+    text: _ => token(choice(
+      /(?:[^<>&\s]|&\s+[^<>&\s])(?:(?:[^<>&]|&\s)*[^<>&\s])?/,
+      prec(-1, '&'),
+    )),
   },
 });

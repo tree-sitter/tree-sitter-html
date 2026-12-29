@@ -442,8 +442,24 @@
       ]
     },
     "text": {
-      "type": "PATTERN",
-      "value": "[^<>&\\s]([^<>&]*[^<>&\\s])?"
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "(?:[^<>&\\s]|&\\s+[^<>&\\s])(?:(?:[^<>&]|&\\s)*[^<>&\\s])?"
+          },
+          {
+            "type": "PREC",
+            "value": -1,
+            "content": {
+              "type": "STRING",
+              "value": "&"
+            }
+          }
+        ]
+      }
     }
   },
   "extras": [
